@@ -155,27 +155,44 @@ class MainActivity : Activity() {
             setPadding(0, 0, 0, 16)
         }
         root.addView(language)
-        items.forEach { item ->
-            val row = TextView(this).apply {
-                text = "▶   $item"
-                textSize = 16f
-                setTextColor(Color.WHITE)
-                maxLines = 2
-                includeFontPadding = false
-                isFocusable = true
-                setPadding(18, 12, 18, 12)
-                background = rounded(panel, 12)
-                setOnClickListener {
-                    if (name == "Free Live TV" || name == "Hindi" || name == "Bangla" || name == "Sports") {
-                        openPlayer(item)
-                    } else {
-                        showInfo("This channel needs an authorised broadcaster stream or subscription. It is not unlocked by NOVA PLAY.")
+        // TV-friendly two-column channel grid: channels sit side by side.
+        items.chunked(2).forEach { pair ->
+            val channelRow = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+            }
+            pair.forEach { item ->
+                val tile = TextView(this).apply {
+                    text = "▶  $item"
+                    textSize = 15f
+                    setTextColor(Color.WHITE)
+                    gravity = Gravity.CENTER
+                    maxLines = 3
+                    includeFontPadding = true
+                    minHeight = 92
+                    isFocusable = true
+                    isFocusableInTouchMode = true
+                    setPadding(12, 12, 12, 12)
+                    background = rounded(panel, 14)
+                    setOnFocusChangeListener { v, focused ->
+                        v.background = rounded(if (focused) accent else panel, 14)
+                    }
+                    setOnClickListener {
+                        if (name == "Free Live TV" || name == "Hindi" || name == "Bangla" || name == "Sports") {
+                            openPlayer(item)
+                        } else {
+                            showInfo("This channel needs an authorised broadcaster stream or subscription. It is not unlocked by NOVA PLAY.")
+                        }
                     }
                 }
+                val tileParams = LinearLayout.LayoutParams(0, -2, 1f)
+                tileParams.setMargins(5, 5, 5, 5)
+                channelRow.addView(tile, tileParams)
             }
-            val lp = LinearLayout.LayoutParams(-1, -2)
-            lp.bottomMargin = 7
-            root.addView(row, lp)
+            if (pair.size == 1) {
+                val spacer = TextView(this)
+                channelRow.addView(spacer, LinearLayout.LayoutParams(0, 1, 1f))
+            }
+            root.addView(channelRow, LinearLayout.LayoutParams(-1, -2))
         }
         val note = TextView(this).apply {
             text = "WAVES login redirect has been removed. These are channel listings only; playable free streams still need an authorised stream source."
