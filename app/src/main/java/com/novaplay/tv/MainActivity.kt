@@ -297,7 +297,7 @@ class MainActivity : Activity() {
             clipToPadding = false
             setPadding(0, 0, 0, 36)
             overScrollMode = ScrollView.OVER_SCROLL_IF_CONTENT_SCROLLS
-            addView(content, ScrollView.LayoutParams(-1, -2))
+            addView(content, android.view.ViewGroup.LayoutParams(-1, -2))
         }
         setContentView(scroll)
     }
