@@ -117,36 +117,65 @@ class MainActivity : Activity() {
     }
 
     private fun openCategory(name: String) {
-        val message = when (name) {
-            "Hindi", "Bhojpuri", "Bangla" ->
-                "$name language selected. Only $name audio/content will be listed here."
-            "Sony", "Zee", "Sports" ->
-                "$name collection selected. Only free-to-air or officially licensed streams can be added. Paid channels cannot be unlocked without the broadcaster's subscription."
-            "Free Live TV" ->
-                "Free Live TV: verified, legally available free channels will appear here. No payment is required."
-            else ->
-                "$name collection selected. Only Hindi, Bhojpuri and Bangla content will be included."
+        val items = when (name) {
+            "Sony" -> listOf(
+                "Sony Entertainment Television", "Sony SAB", "Sony MAX",
+                "Sony MAX 2", "Sony PIX", "Sony PAL"
+            )
+            "Zee" -> listOf(
+                "Zee TV", "Zee Anmol", "Zee Cinema", "Zee Action",
+                "&TV", "Zee News"
+            )
+            "Sports" -> listOf(
+                "Cricket", "Football", "Hockey", "Tennis",
+                "Badminton", "Other Sports"
+            )
+            "Hindi" -> listOf("Hindi channels")
+            "Bhojpuri" -> listOf("Bhojpuri channels")
+            "Bangla" -> listOf("Bangla channels")
+            "Free Live TV" -> listOf("Free-to-air channels")
+            else -> listOf("Hindi", "Bhojpuri", "Bangla")
         }
+
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            gravity = Gravity.CENTER
-            setPadding(40, 30, 40, 30)
+            setPadding(38, 24, 38, 24)
             setBackgroundColor(bg)
         }
         val title = TextView(this).apply {
-            text = name
-            textSize = 32f
+            text = name.uppercase()
+            textSize = 29f
             typeface = Typeface.DEFAULT_BOLD
             setTextColor(Color.WHITE)
-            gravity = Gravity.CENTER
+            setPadding(0, 0, 0, 8)
         }
         root.addView(title)
+        val language = TextView(this).apply {
+            text = "LANGUAGES: HINDI  •  BHOJPURI  •  BANGLA ONLY"
+            textSize = 11f
+            setTextColor(0xFFB8A8FF.toInt())
+            setPadding(0, 0, 0, 16)
+        }
+        root.addView(language)
+
+        items.forEach { item ->
+            val row = TextView(this).apply {
+                text = "▶   $item"
+                textSize = 17f
+                setTextColor(Color.WHITE)
+                setPadding(18, 14, 18, 14)
+                background = rounded(panel, 12)
+            }
+            val lp = LinearLayout.LayoutParams(-1, -2)
+            lp.bottomMargin = 7
+            root.addView(row, lp)
+        }
+
         val note = TextView(this).apply {
-            text = message
-            textSize = 17f
+            text = "Channel names are listed for the app catalogue. Live playback will be enabled only for free-to-air or officially licensed streams in Hindi, Bhojpuri or Bangla. Paid channels require the broadcaster's valid subscription."
+            textSize = 12f
             setTextColor(0xFFB8BED0.toInt())
-            gravity = Gravity.CENTER
-            setPadding(0, 18, 0, 26)
+            setPadding(2, 12, 2, 18)
         }
         root.addView(note)
         val back = TextView(this).apply {
