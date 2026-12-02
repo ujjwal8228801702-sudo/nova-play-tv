@@ -22,7 +22,8 @@ class MainActivity : Activity() {
         "DD National", "DD News", "DD Sports", "DD Kisan",
         "DD Bharati", "DD Bangla", "DD Bihar", "DD Jharkhand",
         "DD UP", "DD Madhya Pradesh", "DD Assam", "DD Punjabi",
-        "DD Rajasthan", "Sansad TV 1", "Sansad TV 2"
+        "DD Rajasthan", "Sansad TV 1", "Sansad TV 2",
+        "Zee Cinema", "Sony MAX", "Sony Entertainment Television"
     )
 
     override fun onCreate(savedInstanceState: Bundle?) {
