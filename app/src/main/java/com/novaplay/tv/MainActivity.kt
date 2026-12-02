@@ -37,10 +37,12 @@ class MainActivity : Activity() {
         root.addView(brand)
         val subtitle = TextView(this).apply {
             text = "HINDI  •  BHOJPURI  •  BANGLA"
-            textSize = 12f
+            textSize = 11f
             setTextColor(0xFFB8A8FF.toInt())
-            letterSpacing = .10f
-            setPadding(2, 5, 0, 18)
+            letterSpacing = .06f
+            maxLines = 2
+            includeFontPadding = false
+            setPadding(2, 5, 2, 18)
         }
         root.addView(subtitle)
         val hero = TextView(this).apply {
@@ -91,12 +93,15 @@ class MainActivity : Activity() {
         labels.forEachIndexed { index, name ->
             val tile = TextView(this).apply {
                 text = name
-                textSize = 15f
+                textSize = 14f
                 gravity = Gravity.CENTER
+                maxLines = 2
+                includeFontPadding = false
+                minHeight = 76
                 setTextColor(Color.WHITE)
                 isFocusable = true
                 isFocusableInTouchMode = true
-                setPadding(10, 17, 10, 17)
+                setPadding(5, 8, 5, 8)
                 background = rounded(if (index == 0) accent else panel, 14)
                 setOnClickListener { openCategory(name) }
                 setOnFocusChangeListener { v, focused ->
@@ -104,7 +109,7 @@ class MainActivity : Activity() {
                     v.background = rounded(if (focused) accent else panel, 14)
                 }
             }
-            val lp = LinearLayout.LayoutParams(0, 68, 1f)
+            val lp = LinearLayout.LayoutParams(0, 76, 1f)
             lp.setMargins(4, 0, 4, 0)
             row.addView(tile, lp)
         }
@@ -139,18 +144,22 @@ class MainActivity : Activity() {
         root.addView(title)
         val language = TextView(this).apply {
             text = "LANGUAGES: HINDI  •  BHOJPURI  •  BANGLA ONLY"
-            textSize = 11f
+            textSize = 10f
             setTextColor(0xFFB8A8FF.toInt())
+            maxLines = 2
+            includeFontPadding = false
             setPadding(0, 0, 0, 16)
         }
         root.addView(language)
         items.forEach { item ->
             val row = TextView(this).apply {
                 text = "▶   $item"
-                textSize = 17f
+                textSize = 16f
                 setTextColor(Color.WHITE)
+                maxLines = 2
+                includeFontPadding = false
                 isFocusable = true
-                setPadding(18, 14, 18, 14)
+                setPadding(18, 12, 18, 12)
                 background = rounded(panel, 12)
                 setOnClickListener {
                     if (name == "Free Live TV" || name == "Hindi" || name == "Bangla" || name == "Sports") {
