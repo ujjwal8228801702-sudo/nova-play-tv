@@ -9,11 +9,14 @@ import android.view.Gravity
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
+import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.ui.PlayerView
 
 class MainActivity : Activity() {
     private val bg = Color.rgb(8, 10, 22)
     private val accent = Color.rgb(126, 87, 255)
     private val panel = 0xFF171B30.toInt()
+    private var exoPlayer: ExoPlayer? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -164,7 +167,7 @@ class MainActivity : Activity() {
                 background = rounded(panel, 12)
                 setOnClickListener {
                     if (name == "Free Live TV" || name == "Hindi" || name == "Bangla" || name == "Sports") {
-                        showFreeLiveInfo()
+                        openPlayer(item)
                     } else {
                         showInfo("This channel needs an authorised broadcaster stream or subscription. It is not unlocked by NOVA PLAY.")
                     }
@@ -194,6 +197,60 @@ class MainActivity : Activity() {
         root.addView(back)
         setContentView(root)
         back.requestFocus()
+    }
+
+    private fun openPlayer(channelName: String) {
+        exoPlayer?.release()
+        val root = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(24, 18, 24, 24)
+            setBackgroundColor(bg)
+        }
+        val title = TextView(this).apply {
+            text = "NOVA PLAY  •  " + channelName
+            textSize = 22f
+            typeface = Typeface.DEFAULT_BOLD
+            setTextColor(Color.WHITE)
+            setPadding(0, 0, 0, 14)
+        }
+        root.addView(title)
+        val playerView = PlayerView(this).apply {
+            useController = true
+            layoutParams = LinearLayout.LayoutParams(-1, 0, 1f)
+            setBackgroundColor(Color.BLACK)
+        }
+        root.addView(playerView)
+        exoPlayer = ExoPlayer.Builder(this).build().also { playerView.player = it }
+        val message = TextView(this).apply {
+            text = "Player ready. Is channel ka authorised live stream URL abhi connect nahi hai."
+            textSize = 14f
+            setTextColor(0xFFB8BED0.toInt())
+            setPadding(0, 14, 0, 14)
+        }
+        root.addView(message)
+        val back = TextView(this).apply {
+            text = "‹  BACK TO CHANNELS"
+            textSize = 15f
+            gravity = Gravity.CENTER
+            setTextColor(Color.WHITE)
+            isFocusable = true
+            setPadding(24, 14, 24, 14)
+            background = rounded(accent, 12)
+            setOnClickListener {
+                exoPlayer?.release()
+                exoPlayer = null
+                showHome()
+            }
+        }
+        root.addView(back)
+        setContentView(root)
+        back.requestFocus()
+    }
+
+    override fun onDestroy() {
+        exoPlayer?.release()
+        exoPlayer = null
+        super.onDestroy()
     }
 
     private fun showFreeLiveInfo() {
