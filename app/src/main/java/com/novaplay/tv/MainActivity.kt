@@ -9,6 +9,9 @@ import android.view.Gravity
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
+import android.webkit.WebChromeClient
+import android.webkit.WebView
+import android.webkit.WebViewClient
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.ui.PlayerView
 
@@ -78,7 +81,7 @@ class MainActivity : Activity() {
             setPadding(2, 18, 0, 9)
         }
         root.addView(providerHeading)
-        addTileRow(root, listOf("Free Live TV", "Sony", "Zee"))
+        addTileRow(root, listOf("Free-to-Air", "Sony", "Zee"))
         addTileRow(root, listOf("Sports", "Movies", "Kids"))
         val foot = TextView(this).apply {
             text = "FREE / LICENSED STREAMS ONLY  •  PAID CHANNELS NEED VALID SUBSCRIPTION"
@@ -130,7 +133,7 @@ class MainActivity : Activity() {
             "Hindi" -> listOf("DD National", "DD News", "DD Bihar", "DD Jharkhand")
             "Bhojpuri" -> listOf("Bhojpuri programmes (when available)")
             "Bangla" -> listOf("DD Bangla")
-            "Free Live TV" -> listOf("DD National", "DD News", "DD Sports", "DD Bangla", "DD Bihar", "DD Jharkhand")
+            "Free-to-Air" -> listOf("DD National", "DD News", "DD Sports", "DD Kisan", "DD Bharati", "DD Bangla", "DD Bihar", "DD Jharkhand", "DD UP", "DD MP", "DD Assam", "DD Punjabi", "DD Rajasthan", "Sansad TV 1", "Sansad TV 2", "B4U Bhojpuri", "Bhojpuri Cinema", "Epic Bhojpuri", "B4U Music", "ABP News", "Aaj Tak", "Zee News", "Sony Pal", "Shemaroo TV", "Dangal", "Star Utsav", "Manoranjan TV", "Goldmines", "Satsang")
             else -> listOf("Hindi", "Bhojpuri", "Bangla")
         }
         val root = LinearLayout(this).apply {
@@ -177,8 +180,8 @@ class MainActivity : Activity() {
                         v.background = rounded(if (focused) accent else panel, 14)
                     }
                     setOnClickListener {
-                        if (name == "Free Live TV" || name == "Hindi" || name == "Bangla" || name == "Sports") {
-                            openPlayer(item)
+                        if (name == "Free-to-Air" || name == "Hindi" || name == "Bangla" || name == "Sports") {
+                            openOfficialLivePage(item)
                         } else {
                             showInfo("This channel needs an authorised broadcaster stream or subscription. It is not unlocked by NOVA PLAY.")
                         }
@@ -216,33 +219,37 @@ class MainActivity : Activity() {
         back.requestFocus()
     }
 
-    private fun openPlayer(channelName: String) {
+    private fun openOfficialLivePage(channelName: String) {
         exoPlayer?.release()
+        exoPlayer = null
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(24, 18, 24, 24)
+            setPadding(18, 12, 18, 18)
             setBackgroundColor(bg)
         }
         val title = TextView(this).apply {
             text = "NOVA PLAY  •  " + channelName
-            textSize = 22f
+            textSize = 21f
             typeface = Typeface.DEFAULT_BOLD
             setTextColor(Color.WHITE)
-            setPadding(0, 0, 0, 14)
+            setPadding(0, 0, 0, 10)
         }
         root.addView(title)
-        val playerView = PlayerView(this).apply {
-            useController = true
-            layoutParams = LinearLayout.LayoutParams(-1, 0, 1f)
+        val web = WebView(this).apply {
+            settings.javaScriptEnabled = true
+            settings.domStorageEnabled = true
+            settings.mediaPlaybackRequiresUserGesture = false
+            webChromeClient = WebChromeClient()
+            webViewClient = WebViewClient()
             setBackgroundColor(Color.BLACK)
+            loadUrl("https://prasarbharati.gov.in/live-tv/")
         }
-        root.addView(playerView)
-        exoPlayer = ExoPlayer.Builder(this).build().also { playerView.player = it }
+        root.addView(web, LinearLayout.LayoutParams(-1, 0, 1f))
         val message = TextView(this).apply {
-            text = "Player ready. Is channel ka authorised live stream URL abhi connect nahi hai."
-            textSize = 14f
+            text = "Official Prasar Bharati live page. Available live feeds appear here; not every DD Free Dish channel has an internet stream."
+            textSize = 12f
             setTextColor(0xFFB8BED0.toInt())
-            setPadding(0, 14, 0, 14)
+            setPadding(2, 8, 2, 8)
         }
         root.addView(message)
         val back = TextView(this).apply {
@@ -251,11 +258,11 @@ class MainActivity : Activity() {
             gravity = Gravity.CENTER
             setTextColor(Color.WHITE)
             isFocusable = true
-            setPadding(24, 14, 24, 14)
+            setPadding(24, 12, 24, 12)
             background = rounded(accent, 12)
             setOnClickListener {
-                exoPlayer?.release()
-                exoPlayer = null
+                web.stopLoading()
+                web.destroy()
                 showHome()
             }
         }
