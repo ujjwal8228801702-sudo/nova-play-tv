@@ -7,6 +7,7 @@ import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.view.Gravity
 import android.widget.LinearLayout
+import android.widget.ScrollView
 import android.widget.TextView
 
 class MainActivity : Activity() {
@@ -84,7 +85,7 @@ class MainActivity : Activity() {
             setPadding(0, 16, 0, 0)
         }
         root.addView(foot)
-        setContentView(root)
+        setScrollableContent(root)
         hero.requestFocus()
     }
 
@@ -231,6 +232,17 @@ class MainActivity : Activity() {
     @Suppress("DEPRECATION")
     override fun onBackPressed() {
         showHome()
+    }
+
+    private fun setScrollableContent(content: LinearLayout) {
+        val scroll = ScrollView(this).apply {
+            isFillViewport = true
+            clipToPadding = false
+            setPadding(0, 0, 0, 36)
+            overScrollMode = ScrollView.OVER_SCROLL_IF_CONTENT_SCROLLS
+            addView(content, ScrollView.LayoutParams(-1, -2))
+        }
+        setContentView(scroll)
     }
 
     private fun rounded(color: Int, radius: Int): GradientDrawable =
