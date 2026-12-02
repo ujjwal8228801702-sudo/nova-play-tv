@@ -93,8 +93,8 @@ class MainActivity : Activity() {
         }
         root.addView(note)
         setScrollableContent(root)
-        if (root.childCount > 2 && (root.getChildAt(2) as? LinearLayout)?.childCount ?: 0 > 0) {
-            ((root.getChildAt(2) as LinearLayout).getChildAt(0)).requestFocus()
+        if (root.childCount > 2) {
+            (root.getChildAt(2) as LinearLayout).getChildAt(0).requestFocus()
         }
     }
 
